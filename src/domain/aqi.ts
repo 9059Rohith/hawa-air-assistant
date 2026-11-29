@@ -28,14 +28,19 @@ export const BANDS = [
     hiLabel: "खतरनाक",
   },
 ] as const;
-export function aqi(pm: number) {
+function validateConcentration(pm: number) {
   if (!Number.isFinite(pm) || pm < 0)
     throw new RangeError("PM2.5 must be a finite non-negative number");
-  const c = Math.floor(pm * 10 + 1e-8) / 10;
-  const band = BANDS.find((b) => c <= b.hi) ?? BANDS[5];
+}
+
+export function aqi(pm: number) {
+  validateConcentration(pm);
+  const concentration = Math.floor(pm * 10 + 1e-8) / 10;
+  const band = BANDS.find((band) => concentration <= band.hi) ?? BANDS[5];
   return {
     value: Math.round(
-      ((band.b - band.a) / (band.hi - band.lo)) * (c - band.lo) + band.a,
+      ((band.b - band.a) / (band.hi - band.lo)) * (concentration - band.lo) +
+        band.a,
     ),
     label: band.label,
     hiLabel: band.hiLabel,
@@ -44,31 +49,28 @@ export function aqi(pm: number) {
 }
 /** CPCB concentration band only; not India's multi-pollutant AQI. */
 export function cpcb(pm: number) {
-  aqi(pm);
-  return pm <= 30
-    ? "Good"
-    : pm <= 60
-      ? "Satisfactory"
-      : pm <= 90
-        ? "Moderate"
-        : pm <= 120
-          ? "Poor"
-          : pm <= 250
-            ? "Very poor"
-            : "Severe";
+  validateConcentration(pm);
+  if (pm <= 30) return "Good";
+  if (pm <= 60) return "Satisfactory";
+  if (pm <= 90) return "Moderate";
+  if (pm <= 120) return "Poor";
+  if (pm <= 250) return "Very poor";
+  return "Severe";
 }
-export function bestWindow(hours: { time: string; pm25: number }[]) {
-  const windows = hours.slice(0, -1).flatMap((hour, i) => {
-    const next = hours[i + 1];
-    const h = Number(hour.time.slice(11, 13));
-    if (
-      !next ||
-      h < 10 ||
-      h > 16 ||
-      new Date(next.time).getTime() - new Date(hour.time).getTime() !== 3600000
-    )
-      return [];
-    return [{ time: hour.time, mean: (hour.pm25 + next.pm25) / 2 }];
-  });
-  return windows.sort((a, b) => a.mean - b.mean)[0] ?? null;
+
+/** Return the earliest supplied window on ties, retaining only the best candidate. */
+export function bestWindow(hours: readonly { time: string; pm25: number }[]) {
+  let best: { time: string; mean: number } | null = null;
+  for (let index = 0; index < hours.length - 1; index++) {
+    const hour = hours[index];
+    const next = hours[index + 1];
+    if (!hour || !next) continue;
+    const startHour = Number(hour.time.slice(11, 13));
+    if (startHour < 10 || startHour > 16) continue;
+    if (Date.parse(next.time) - Date.parse(hour.time) !== 60 * 60 * 1000)
+      continue;
+    const mean = (hour.pm25 + next.pm25) / 2;
+    if (!best || mean < best.mean) best = { time: hour.time, mean };
+  }
+  return best;
 }

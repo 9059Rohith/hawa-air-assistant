@@ -1,3 +1,4 @@
+import { profileRanges, profileChoices } from "@/domain/profile-options";
 import type { Profile } from "@/domain/types";
 type KeysOfType<Value> = {
   [Key in keyof Profile]: Profile[Key] extends Value ? Key : never;
@@ -21,48 +22,53 @@ type Checkbox = FieldLabel & { key: KeysOfType<boolean> };
 
 export const numbers: Numeric[][] = [
   [
-    { key: "adults", en: "Adults", hi: "वयस्क", min: 1, max: 20 },
-    { key: "children", en: "Children", hi: "बच्चे", min: 0, max: 15 },
-    { key: "elders", en: "Older adults", hi: "बुज़ुर्ग", min: 0, max: 10 },
+    { key: "adults", en: "Adults", hi: "वयस्क", ...profileRanges.adults },
+    { key: "children", en: "Children", hi: "बच्चे", ...profileRanges.children },
+    {
+      key: "elders",
+      en: "Older adults",
+      hi: "बुज़ुर्ग",
+      ...profileRanges.elders,
+    },
   ],
   [
-    { key: "floor", en: "Floor above ground", hi: "मंज़िल", min: 0, max: 100 },
+    {
+      key: "floor",
+      en: "Floor above ground",
+      hi: "मंज़िल",
+      ...profileRanges.floor,
+    },
     {
       key: "roomArea",
       en: "Room floor area (m²)",
       hi: "कमरा क्षेत्र (m²)",
-      min: 5,
-      max: 150,
+      ...profileRanges.roomArea,
     },
     {
       key: "ceiling",
       en: "Ceiling height (m)",
       hi: "छत की ऊँचाई (m)",
-      min: 2,
-      max: 6,
+      ...profileRanges.ceiling,
       step: 0.1,
     },
     {
       key: "cadr",
       en: "Purifier CADR (m³/h)",
       hi: "फ़िल्टर CADR (m³/h)",
-      min: 0,
-      max: 2000,
+      ...profileRanges.cadr,
     },
     {
       key: "cookingHours",
       en: "Cooking hours / day",
       hi: "खाना पकाने के घंटे / दिन",
-      min: 0,
-      max: 12,
+      ...profileRanges.cookingHours,
       step: 0.5,
     },
     {
       key: "heatingHours",
       en: "Heating hours / day",
       hi: "हीटिंग के घंटे / दिन",
-      min: 0,
-      max: 24,
+      ...profileRanges.heatingHours,
       step: 0.5,
     },
   ],
@@ -71,15 +77,13 @@ export const numbers: Numeric[][] = [
       key: "km",
       en: "Daily travel distance (km)",
       hi: "दैनिक यात्रा (km)",
-      min: 0,
-      max: 300,
+      ...profileRanges.km,
     },
     {
       key: "occupancy",
       en: "Vehicle occupants / fare-paying passengers",
       hi: "वाहन में यात्री / किराया देने वाले यात्री",
-      min: 1,
-      max: 8,
+      ...profileRanges.occupancy,
     },
   ],
   [
@@ -87,23 +91,20 @@ export const numbers: Numeric[][] = [
       key: "outdoorHours",
       en: "Hours outdoors per day",
       hi: "बाहर घंटे / दिन",
-      min: 0,
-      max: 24,
+      ...profileRanges.outdoorHours,
       step: 0.5,
     },
     {
       key: "wfhDays",
       en: "Possible work-from-home days per week",
       hi: "घर से काम के दिन / सप्ताह",
-      min: 0,
-      max: 7,
+      ...profileRanges.wfhDays,
     },
     {
       key: "timeMinutes",
       en: "Time available for changes (minutes/day)",
       hi: "बदलाव के लिए समय (मिनट/दिन)",
-      min: 5,
-      max: 180,
+      ...profileRanges.timeMinutes,
     },
   ],
   [],
@@ -115,31 +116,31 @@ export const choices: Choice[][] = [
       key: "dwelling",
       en: "Home type",
       hi: "घर का प्रकार",
-      options: ["apartment", "house", "hostel"],
+      options: profileChoices.dwelling,
     },
     {
       key: "sealing",
       en: "Window sealing",
       hi: "खिड़की की सीलिंग",
-      options: ["sealed", "typical", "leaky"],
+      options: profileChoices.sealing,
     },
     {
       key: "ventilation",
       en: "Ventilation",
       hi: "हवादारी",
-      options: ["limited", "windows", "filtered"],
+      options: profileChoices.ventilation,
     },
     {
       key: "cooking",
       en: "Cooking fuel",
       hi: "खाना पकाने का ईंधन",
-      options: ["lpg", "png", "induction", "biomass", "mixed", "kerosene"],
+      options: profileChoices.cooking,
     },
     {
       key: "heating",
       en: "Heating",
       hi: "हीटिंग",
-      options: ["none", "electric", "gas", "coal_wood", "ac_heat", "kerosene"],
+      options: profileChoices.heating,
     },
   ],
   [
@@ -147,23 +148,13 @@ export const choices: Choice[][] = [
       key: "mode",
       en: "Main commute mode",
       hi: "मुख्य यात्रा",
-      options: [
-        "car",
-        "bus",
-        "metro",
-        "cycle",
-        "walk",
-        "ev",
-        "motorcycle",
-        "auto",
-        "erickshaw",
-      ],
+      options: profileChoices.mode,
     },
     {
       key: "vehicleFuel",
       en: "Vehicle fuel",
       hi: "वाहन का ईंधन",
-      options: ["petrol", "diesel", "cng", "electric"],
+      options: profileChoices.vehicleFuel,
     },
   ],
   [
@@ -171,22 +162,22 @@ export const choices: Choice[][] = [
       key: "activity",
       en: "Usual outdoor activity",
       hi: "बाहर की सामान्य गतिविधि",
-      options: ["rest", "walking", "running"],
+      options: profileChoices.activity,
     },
     {
       key: "mask",
       en: "Usual adult face covering",
       hi: "वयस्क का सामान्य मास्क",
-      options: ["none", "cloth", "surgical", "n95"],
+      options: profileChoices.mask,
     },
     {
       key: "budget",
       en: "Budget",
       hi: "बजट",
-      options: ["free", "low", "medium"],
+      options: profileChoices.budget,
     },
   ],
-  [{ key: "lang", en: "Language", hi: "भाषा", options: ["en", "hi"] }],
+  [{ key: "lang", en: "Language", hi: "भाषा", options: profileChoices.lang }],
 ];
 export const checks: Checkbox[][] = [
   [
@@ -261,7 +252,7 @@ const labels: Record<string, [string, string]> = {
   medium: ["Medium budget", "मध्यम बजट"],
   en: ["English", "English"],
   hi: ["हिन्दी", "हिन्दी"],
-};
+} satisfies Record<Profile[ChoiceKey], [string, string]>;
 export function optionLabel(value: string, hi: boolean) {
   return labels[value]?.[hi ? 1 : 0] ?? value;
 }

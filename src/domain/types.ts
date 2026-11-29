@@ -1,74 +1,7 @@
 import { z } from "zod";
-export const ProfileSchema = z
-  .object({
-    adults: z.number().int().min(1).max(20),
-    children: z.number().int().min(0).max(15),
-    childAges: z.array(z.number().int().min(0).max(17)).max(15).default([]),
-    elders: z.number().int().min(0).max(10),
-    higherRisk: z.boolean(),
-    pregnant: z.boolean(),
-    pets: z.boolean(),
-    sealing: z.enum(["sealed", "typical", "leaky"]),
-    dwelling: z.enum(["apartment", "house", "hostel"]).default("apartment"),
-    floor: z.number().int().min(0).max(100).default(1),
-    ceiling: z.number().min(2).max(6).default(2.7),
-    ventilation: z.enum(["limited", "windows", "filtered"]).default("windows"),
-    roomArea: z.number().min(5).max(150),
-    purifier: z.boolean(),
-    cadr: z.number().min(0).max(2000),
-    exhaust: z.boolean(),
-    cooking: z.enum([
-      "lpg",
-      "png",
-      "induction",
-      "biomass",
-      "mixed",
-      "kerosene",
-    ]),
-    heating: z.enum([
-      "none",
-      "electric",
-      "gas",
-      "coal_wood",
-      "ac_heat",
-      "kerosene",
-    ]),
-    cookingHours: z.number().min(0).max(12).default(1),
-    heatingHours: z.number().min(0).max(24).default(0),
-    mode: z.enum([
-      "car",
-      "bus",
-      "metro",
-      "cycle",
-      "walk",
-      "ev",
-      "motorcycle",
-      "auto",
-      "erickshaw",
-    ]),
-    vehicleFuel: z
-      .enum(["petrol", "diesel", "cng", "electric"])
-      .default("petrol"),
-    km: z.number().min(0).max(300),
-    occupancy: z.number().int().min(1).max(8),
-    transit: z.boolean(),
-    schoolRun: z.boolean(),
-    outdoorHours: z.number().min(0).max(24),
-    exercise: z.boolean(),
-    activity: z.enum(["rest", "walking", "running"]).default("rest"),
-    mask: z.enum(["none", "cloth", "surgical", "n95"]).default("none"),
-    timeMinutes: z.number().int().min(5).max(180).default(30),
-    wfhDays: z.number().int().min(0).max(7),
-    budget: z.enum(["free", "low", "medium"]),
-    lang: z.enum(["en", "hi"]),
-    simple: z.boolean(),
-  })
-  .strict()
-  .refine((profile) => profile.childAges.length <= profile.children, {
-    path: ["childAges"],
-    message: "More ages than children were entered.",
-  });
-export type Profile = z.infer<typeof ProfileSchema>;
+import { ProfileSchema } from "./profile";
+export { ProfileSchema, type Profile } from "./profile";
+
 export const LocationSchema = z
   .object({
     name: z.string().min(1).max(100),
@@ -181,14 +114,15 @@ export const ActionSchema = z.object({
   sources: z.array(z.string()).min(1),
 });
 export type Action = z.infer<typeof ActionSchema>;
-export type Impact = {
-  baseline: number;
-  after: number;
-  percent: number;
-  co2KgDay: number;
-  cigaretteEq: number;
-  selected: string[];
-};
+const ImpactSchema = z.object({
+  baseline: z.number().nonnegative(),
+  after: z.number().nonnegative(),
+  percent: z.number().min(0).max(100),
+  co2KgDay: z.number().nonnegative(),
+  cigaretteEq: z.number().nonnegative(),
+  selected: z.array(z.string()).max(10),
+});
+export type Impact = z.infer<typeof ImpactSchema>;
 /** Validate an untrusted HTTP plan before it can enter the rendered workspace. */
 export const PlanSchema = z.object({
   headline: z.string().min(1).max(500),
@@ -201,14 +135,7 @@ export const PlanSchema = z.object({
   air: AirSchema,
   profile: ProfileSchema,
   location: LocationSchema,
-  impact: z.object({
-    baseline: z.number().nonnegative(),
-    after: z.number().nonnegative(),
-    percent: z.number().min(0).max(100),
-    co2KgDay: z.number().nonnegative(),
-    cigaretteEq: z.number().nonnegative(),
-    selected: z.array(z.string()).max(10),
-  }),
+  impact: ImpactSchema,
   createdAt: z.string().datetime(),
 });
 

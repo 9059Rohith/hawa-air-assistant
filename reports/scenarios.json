@@ -1,6 +1,6 @@
 {
-  "measuredAt": "2026-11-29T17:09:34.623Z",
-  "sourceCommit": "411dfee62b8550186b163ba5aafe4c085555dcb5",
+  "measuredAt": "2026-11-29T17:30:31.716Z",
+  "sourceCommit": "7fe206e9b287332394e0b1ca3099d17725d3f99d",
   "workingTreeDirty": true,
   "mode": "Offline deterministic acceptance evaluation; no model calls",
   "modelCalls": 0,
@@ -8,7 +8,7 @@
   "passed": 87,
   "failed": 0,
   "assertions": 1111,
-  "durationMs": 234,
+  "durationMs": 145,
   "limitations": "These cases check software contracts and scenarios; they do not measure live model quality, medical validity or a competition score.",
   "cases": [
     {

@@ -24,7 +24,7 @@ Use the [existing submission page](https://hack2skill.com/event/pwvirtual1/dashb
 
 ## Changes in the deployed version
 
-HAWA now defines each community pollution source, its action and both translations together. Switching languages preserves the selected source and checklist item. Online and local chat share urgent-question handling, guidance lookup and citation formatting. The API handles the event stream separately from the service that builds an answer. The impact calculator defines the current and selected household scenarios once, and travel savings have a separate calculation. Action-ranking priorities are explicit. Across 8,192 before-and-after comparisons, action order and numerical results matched the previous release exactly. Regression tests also compare complete English and Hindi replies through the real chat stream decoder.
+HAWA now uses one definition for the 14 numeric ranges and 11 choice lists shared by the household form and API. Each of the 60 bilingual guidance entries defines its own selection rules and source overrides. Shared community links and chat use the same action-ID index. The forecast calculator finds the best consecutive daytime window in one pass and retains the first window on ties. Comparisons against the previous release matched for all 350 catalog and profile checks, 10,001 air concentrations, 2,048 forecasts and 8,192 household action selections. The public app, repository and demo use the existing links.
 
 ## Generative AI services used
 

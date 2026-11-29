@@ -49,3 +49,13 @@ it("deduplicates without mutating the caller's selection", () => {
   ]);
   expect(selected).toHaveLength(3);
 });
+
+it("uses the curated catalog when a caller supplies no narrower allowlist", () => {
+  expect(readSharedKit(shareFragment([second, first], "hi"))).toEqual({
+    lang: "hi",
+    ids: [second, first],
+  });
+  expect(
+    readSharedKit(hash({ v: 1, lang: "hi", ids: ["unknown"] })),
+  ).toBeNull();
+});

@@ -39,6 +39,16 @@ describe("air indices", () => {
     [120.1, "Very poor"],
     [250.1, "Severe"],
   ])("CPCB band %s", (n, label) => expect(cpcb(Number(n))).toBe(label));
+  it("keeps the first equally clean window and skips missing or evening hours", () => {
+    const hours = Array.from({ length: 9 }, (_, index) => ({
+      time: `2026-11-19T${index + 10}:00`,
+      pm25: 20,
+    }));
+    delete hours[3];
+    hours[8] = { time: "2026-11-19T18:00", pm25: 0 };
+    expect(bestWindow(hours)).toEqual({ time: hours[0]?.time, mean: 20 });
+    expect(() => cpcb(NaN)).toThrow(RangeError);
+  });
   it("only selects future consecutive daytime windows", () => {
     expect(bestWindow([])).toBeNull();
     expect(

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { RequestSchema } from "@/domain/types";
-import { knowledge } from "@/data/knowledge";
+import { actionsById } from "@/data/knowledge";
 import { aqi } from "@/domain/aqi";
 import { scrubUserText } from "@/lib/guard";
 import { prepareChat, citedReply, type ChatReply } from "@/lib/chat-guidance";
@@ -30,9 +30,7 @@ function modelContext(input: ChatRequest) {
   return {
     tier: input.manualPm === undefined ? "Unknown" : aqi(input.manualPm).label,
     reading: input.manualPm,
-    planActions: (input.actionIds ?? []).filter((id) =>
-      knowledge.some((a) => a.id === id),
-    ),
+    planActions: (input.actionIds ?? []).filter((id) => actionsById.has(id)),
     history: input.messages?.map((m) => ({
       ...m,
       content: scrubUserText(m.content),

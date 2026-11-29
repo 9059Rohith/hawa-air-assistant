@@ -1,0 +1,41 @@
+/** Shared by the household editor and its API validation contract. */
+export const profileRanges = {
+  adults: { min: 1, max: 20 },
+  children: { min: 0, max: 15 },
+  elders: { min: 0, max: 10 },
+  floor: { min: 0, max: 100 },
+  ceiling: { min: 2, max: 6 },
+  roomArea: { min: 5, max: 150 },
+  cadr: { min: 0, max: 2000 },
+  cookingHours: { min: 0, max: 12 },
+  heatingHours: { min: 0, max: 24 },
+  km: { min: 0, max: 300 },
+  occupancy: { min: 1, max: 8 },
+  outdoorHours: { min: 0, max: 24 },
+  timeMinutes: { min: 5, max: 180 },
+  wfhDays: { min: 0, max: 7 },
+} as const;
+
+export const profileChoices = {
+  sealing: ["sealed", "typical", "leaky"],
+  dwelling: ["apartment", "house", "hostel"],
+  ventilation: ["limited", "windows", "filtered"],
+  cooking: ["lpg", "png", "induction", "biomass", "mixed", "kerosene"],
+  heating: ["none", "electric", "gas", "coal_wood", "ac_heat", "kerosene"],
+  mode: [
+    "car",
+    "bus",
+    "metro",
+    "cycle",
+    "walk",
+    "ev",
+    "motorcycle",
+    "auto",
+    "erickshaw",
+  ],
+  vehicleFuel: ["petrol", "diesel", "cng", "electric"],
+  activity: ["rest", "walking", "running"],
+  mask: ["none", "cloth", "surgical", "n95"],
+  budget: ["free", "low", "medium"],
+  lang: ["en", "hi"],
+} as const;
