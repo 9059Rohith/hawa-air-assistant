@@ -1,5 +1,13 @@
 # HAWA verification by release
 
+## Behavior-preserving refactor, 29 November 2026
+
+Action selection now names its priority rules. The impact calculator defines the baseline and selected household scenarios once and calculates travel savings independently. A deterministic comparison against version 20 covered 2,048 household and PM2.5 combinations, each with four action selections. The ordered action IDs and all impact fields matched across all 8,192 comparisons.
+
+Local and server chat now share urgent-question handling, guidance retrieval and citation formatting. The chat route handles HTTP validation and event-stream encoding. The service builds the answer. The community checklist keeps each source with both translated labels and actions. Regression tests compare complete decoded chat replies in both languages and exercise checklist selection across a language change.
+
+Verification passed 671 tests including 87 acceptance scenarios with 1,111 assertions. Line coverage was 96.12% across the app. Domain lines, statements, branches and functions retained 100% coverage. Strict TypeScript, lint and the dependency check passed across 86 source modules. The home page shipped 117,461 gzip bytes, the same as version 20.
+
 ## Code quality update, 28 November 2026
 
 The profile wizard now owns navigation and validation while `ProfileFields` renders typed controls. Numeric, boolean and enumerated controls can only reference compatible profile properties. One helper associates inputs with accessible hints and errors. Clearing the child count while editing preserves previously entered ages until a valid replacement is chosen.

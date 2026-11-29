@@ -329,6 +329,29 @@ it("community calculates scenarios and copies a notice", async () => {
   });
   expect(screen.getByText("Enter 1–10,000 households.")).toBeInTheDocument();
 });
+it("keeps each community source paired with its action across language changes", () => {
+  wrap(<Community />);
+  fireEvent.click(screen.getByLabelText("Traffic exhaust"));
+  fireEvent.click(screen.getByLabelText("Construction dust"));
+  const trafficAction = screen.getByLabelText(
+    "Add no-idling signs at school and society gates.",
+  );
+  fireEvent.click(trafficAction);
+  fireEvent.click(screen.getByText("Hindi", { exact: true }));
+  expect(screen.getByLabelText("वाहन का धुआँ")).toBeChecked();
+  expect(
+    screen.getByLabelText("स्कूल और परिसर में इंजन बंद रखने के संकेत लगाएँ।"),
+  ).toBeChecked();
+  fireEvent.click(screen.getByLabelText("वाहन का धुआँ"));
+  expect(
+    screen.queryByLabelText("स्कूल और परिसर में इंजन बंद रखने के संकेत लगाएँ।"),
+  ).toBeNull();
+  expect(
+    screen.getByLabelText(
+      "धूल के लिए निर्माण स्थल की घेराबंदी और गीली सफ़ाई माँगें।",
+    ),
+  ).toBeInTheDocument();
+});
 it("learn filters evidence and recalculates purifier sizing", () => {
   wrap(<Learn />);
   fireEvent.change(screen.getByLabelText("Search guidance / सलाह खोजें"), {

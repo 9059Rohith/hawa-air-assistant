@@ -44,67 +44,66 @@ export function exposure(
   const indoor = pm * infiltration * (0.5 / (0.5 + cadr / volume));
   return pm * hours * mask * activity + indoor * (24 - hours);
 }
-/** Apply each effect once, then recompute one combined scenario to avoid double counting. */
+type SelectedEffects = ReadonlySet<Action["effect"]>;
+
+function travelSavings(profile: Profile, effects: SelectedEffects) {
+  const { value, perPerson } = transportFactor(profile);
+  const alternatives = [perPerson];
+  if (effects.has("transit") && profile.transit)
+    alternatives.push(transportFactor({ ...profile, mode: "bus" }).perPerson);
+  if (effects.has("carpool") && profile.mode === "car")
+    alternatives.push(value / Math.max(profile.occupancy, 2));
+  const travelFraction = effects.has("remote") ? (7 - profile.wfhDays) / 7 : 1;
+  return profile.km * (perPerson - Math.min(...alternatives) * travelFraction);
+}
+
+/** Apply each effect once and recompute the combined concentration-time scenario. */
 export function planImpact(
   actions: Pick<Action, "id" | "effect">[],
-  p: Profile,
+  profile: Profile,
   pm: number,
 ): Impact {
-  const effects = new Set(actions.map((a) => a.effect));
-  const volume = purifierSize(p.roomArea, p.ceiling).volume;
-  const infiltration = { sealed: 0.3, typical: 0.5, leaky: 0.7 }[p.sealing];
-  const cadr = p.purifier ? p.cadr : 0;
-  const mask = { none: 1, cloth: 0.9, surgical: 0.7, n95: 0.2 }[p.mask];
-  const activity = { rest: 1, walking: 1.5, running: 3 }[p.activity];
-  const baseline = exposure(
-    pm,
-    p.outdoorHours,
-    infiltration,
-    cadr,
-    volume,
-    mask,
-    activity,
-  );
-  const hours = effects.has("indoor")
-    ? Math.max(0, p.outdoorHours - 1)
-    : p.outdoorHours;
-  const after = exposure(
-    pm,
-    hours,
-    infiltration,
-    effects.has("filter") ? Math.max(cadr, volume * 4) : cadr,
-    volume,
-    effects.has("mask") ? Math.min(mask, 0.2) : mask,
-    activity,
-  );
-  const factor = transportFactor(p).value;
-  const baselineFactor = transportFactor(p).perPerson;
-  const alternatives = [baselineFactor];
-  if (effects.has("transit") && p.transit)
-    alternatives.push(transportFactor({ ...p, mode: "bus" }).perPerson);
-  if (effects.has("carpool") && p.mode === "car")
-    alternatives.push(factor / Math.max(p.occupancy, 2));
-  const workFraction = effects.has("remote") ? (7 - p.wfhDays) / 7 : 1;
+  const effects = new Set(actions.map((action) => action.effect));
+  const volume = purifierSize(profile.roomArea, profile.ceiling).volume;
+  const infiltration = { sealed: 0.3, typical: 0.5, leaky: 0.7 }[
+    profile.sealing
+  ];
+  const activity = { rest: 1, walking: 1.5, running: 3 }[profile.activity];
+  const current = {
+    outdoorHours: profile.outdoorHours,
+    cadr: profile.purifier ? profile.cadr : 0,
+    mask: { none: 1, cloth: 0.9, surgical: 0.7, n95: 0.2 }[profile.mask],
+  };
+  const selected = {
+    outdoorHours: effects.has("indoor")
+      ? Math.max(0, current.outdoorHours - 1)
+      : current.outdoorHours,
+    cadr: effects.has("filter")
+      ? Math.max(current.cadr, volume * 4)
+      : current.cadr,
+    mask: effects.has("mask") ? Math.min(current.mask, 0.2) : current.mask,
+  };
+  function exposureFor(scenario: typeof current, activityMultiplier: number) {
+    return exposure(
+      pm,
+      scenario.outdoorHours,
+      infiltration,
+      scenario.cadr,
+      volume,
+      scenario.mask,
+      activityMultiplier,
+    );
+  }
+  const baseline = exposureFor(current, activity);
+  const after = exposureFor(selected, activity);
   return {
     baseline,
     after,
     percent: baseline === 0 ? 0 : ((baseline - after) / baseline) * 100,
-    co2KgDay:
-      p.km * (baselineFactor - Math.min(...alternatives) * workFraction),
-    // The communication aid uses concentration-time, not activity weighting.
-    cigaretteEq:
-      (exposure(pm, p.outdoorHours, infiltration, cadr, volume, mask) -
-        exposure(
-          pm,
-          hours,
-          infiltration,
-          effects.has("filter") ? Math.max(cadr, volume * 4) : cadr,
-          volume,
-          effects.has("mask") ? Math.min(mask, 0.2) : mask,
-        )) /
-      24 /
-      22,
-    selected: [...new Set(actions.map((a) => a.id))],
+    co2KgDay: travelSavings(profile, effects),
+    // The communication aid uses unweighted concentration-time for both scenarios.
+    cigaretteEq: (exposureFor(current, 1) - exposureFor(selected, 1)) / 24 / 22,
+    selected: [...new Set(actions.map((action) => action.id))],
   };
 }
 export function communityImpact(

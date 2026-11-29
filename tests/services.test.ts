@@ -16,6 +16,8 @@ import { baseProfile, cities } from "@/data/personas";
 import { knowledge } from "@/data/knowledge";
 import { RequestSchema } from "@/domain/types";
 import { POST as planPOST } from "@/app/api/plan/route";
+import { localChat } from "@/lib/chat-guidance";
+import { consumeChatStream, type ChatMode } from "@/lib/chat-stream";
 import { POST as chatPOST } from "@/app/api/chat/route";
 import { GET as airGET } from "@/app/api/air/route";
 import { GET as geoGET } from "@/app/api/geocode/route";
@@ -272,6 +274,31 @@ it("urgent chat skips provider and rules responses include citations", async () 
   expect(await answer.text()).toContain("[kb:");
   expect((await chatPOST(request({ ...input, message: "" }))).status).toBe(400);
 });
+it.each(["en", "hi"] as const)(
+  "streams exactly the local %s reply for rules, unsupported and urgent questions",
+  async (lang) => {
+    const profile = { ...baseProfile, lang };
+    for (const message of ["kitchen smoke", "xyzzzy", "chest pain"]) {
+      const response = await chatPOST(
+        request({ profile, location: cities.Delhi, offline: true, message }),
+      );
+      expect(response.ok).toBe(true);
+      if (!response.body) throw new Error("Missing chat event stream");
+      let mode: ChatMode | undefined;
+      let text = "";
+      await consumeChatStream(
+        response.body,
+        new AbortController().signal,
+        (event) => {
+          if ("mode" in event) mode = event.mode;
+          else text += event.text;
+        },
+      );
+      expect({ mode, text }).toEqual(localChat(message, profile));
+    }
+  },
+);
+
 it("uses validated provider language and recovers from garbage", async () => {
   vi.stubEnv("LLM_API_KEY", "test-placeholder");
   vi.stubEnv("ENABLE_LLM", "true");

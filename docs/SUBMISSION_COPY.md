@@ -24,7 +24,7 @@ Use the [existing submission page](https://hack2skill.com/event/pwvirtual1/dashb
 
 ## Changes in the deployed version
 
-HAWA keeps each plan tied to its air reading. Rebuilding preserves the original observation time, source, timezone and any illustrative forecast. Manual measurements cannot acquire a forecast, and the API rejects conflicting sources. Older clients can still send a single PM2.5 value. Browser and server now use the same freshness limits. The profile wizard separates navigation from typed form controls, shares accessible error handling, and preserves children's ages while their household count is being edited. City search and location lookup use a shared check so late replies cannot replace newer choices. Verification: 668 passing automated cases, including 87 acceptance scenarios; 100% domain coverage and 95.91% application line coverage. The dependency check found zero violations across 83 source modules.
+HAWA now defines each community pollution source, its action and both translations together. Switching languages preserves the selected source and checklist item. Online and local chat share urgent-question handling, guidance lookup and citation formatting. The API handles the event stream separately from the service that builds an answer. The impact calculator defines the current and selected household scenarios once, and travel savings have a separate calculation. Action-ranking priorities are explicit. Across 8,192 before-and-after comparisons, action order and numerical results matched the previous release exactly. Regression tests also compare complete English and Hindi replies through the real chat stream decoder.
 
 ## Generative AI services used
 
