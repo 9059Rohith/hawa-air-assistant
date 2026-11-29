@@ -8,6 +8,8 @@ Local and server chat now share urgent-question handling, guidance retrieval and
 
 Verification passed 671 tests including 87 acceptance scenarios with 1,111 assertions. Line coverage was 96.12% across the app. Domain lines, statements, branches and functions retained 100% coverage. Strict TypeScript, lint and the dependency check passed across 86 source modules. The home page shipped 117,461 gzip bytes, the same as version 20.
 
+Production version 21 passed all 70 desktop and mobile browser tests. The accessibility audit checked 24 states and found zero violations or runtime errors. Production chat returned cited AI guidance, rules-based answers and the urgent response through the shipped stream decoder. A live AI plan returned ten actions and preserved its manual observation. [Production evidence](../reports/version-21-production.json).
+
 ## Code quality update, 28 November 2026
 
 The profile wizard now owns navigation and validation while `ProfileFields` renders typed controls. Numeric, boolean and enumerated controls can only reference compatible profile properties. One helper associates inputs with accessible hints and errors. Clearing the child count while editing preserves previously entered ages until a valid replacement is chosen.

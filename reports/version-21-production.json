@@ -1,0 +1,164 @@
+{
+  "version": 21,
+  "sourceCommit": "159a18a0ff88ef8290dc6d31312b2985e64773b9",
+  "origin": "https://hawa-air-assistant.vabjashwanthreddy.chatgpt.site",
+  "verifiedAt": "2026-11-29T17:16:10.058612+00:00",
+  "browserCases": {
+    "local": 70,
+    "public": 70
+  },
+  "chat": [
+    {
+      "lang": "en",
+      "offline": true,
+      "mode": "rules",
+      "chars": 501
+    },
+    {
+      "lang": "hi",
+      "offline": true,
+      "mode": "rules",
+      "chars": 111
+    },
+    {
+      "lang": "hi",
+      "offline": false,
+      "mode": "urgent",
+      "chars": 161
+    },
+    {
+      "lang": "en",
+      "offline": false,
+      "mode": "llm",
+      "chars": 103
+    }
+  ],
+  "plan": {
+    "verifiedAt": "2026-11-29T17:14:25.005Z",
+    "origin": "https://hawa-air-assistant.vabjashwanthreddy.chatgpt.site",
+    "sourceCommit": "159a18a0ff88ef8290dc6d31312b2985e64773b9",
+    "versionNumber": 21,
+    "preservedObservation": true,
+    "client": "requestPlan with production HTTP and full response/context validation",
+    "generatedBy": "llm",
+    "actionCount": 10,
+    "airSource": "manual",
+    "pm25": 120,
+    "elapsedMs": 8153
+  },
+  "accessibility": {
+    "origin": "https://hawa-air-assistant.vabjashwanthreddy.chatgpt.site",
+    "measuredAt": "2026-11-29T17:14:28.712Z",
+    "checks": [
+      {
+        "state": "//light",
+        "violations": []
+      },
+      {
+        "state": "//dark",
+        "violations": []
+      },
+      {
+        "state": "//hc",
+        "violations": []
+      },
+      {
+        "state": "/plan/light",
+        "violations": []
+      },
+      {
+        "state": "/plan/dark",
+        "violations": []
+      },
+      {
+        "state": "/plan/hc",
+        "violations": []
+      },
+      {
+        "state": "/community/light",
+        "violations": []
+      },
+      {
+        "state": "/community/dark",
+        "violations": []
+      },
+      {
+        "state": "/community/hc",
+        "violations": []
+      },
+      {
+        "state": "/learn/light",
+        "violations": []
+      },
+      {
+        "state": "/learn/dark",
+        "violations": []
+      },
+      {
+        "state": "/learn/hc",
+        "violations": []
+      },
+      {
+        "state": "/about/light",
+        "violations": []
+      },
+      {
+        "state": "/about/dark",
+        "violations": []
+      },
+      {
+        "state": "/about/hc",
+        "violations": []
+      },
+      {
+        "state": "selected-plan/light",
+        "violations": []
+      },
+      {
+        "state": "selected-plan/dark",
+        "violations": []
+      },
+      {
+        "state": "selected-plan/hc",
+        "violations": []
+      },
+      {
+        "state": "hindi-plan/light",
+        "violations": []
+      },
+      {
+        "state": "hindi-plan/dark",
+        "violations": []
+      },
+      {
+        "state": "hindi-plan/hc",
+        "violations": []
+      },
+      {
+        "state": "outdated-plan/light",
+        "violations": []
+      },
+      {
+        "state": "outdated-plan/dark",
+        "violations": []
+      },
+      {
+        "state": "outdated-plan/hc",
+        "violations": []
+      }
+    ],
+    "errors": []
+  },
+  "homeBundle": {
+    "route": "/",
+    "gzipBytes": 117461,
+    "scripts": 9,
+    "budget": 117500,
+    "origin": "https://hawa-air-assistant.vabjashwanthreddy.chatgpt.site",
+    "measuredAt": "2026-11-29T17:14:13.866Z"
+  },
+  "beforeAndAfter": {
+    "comparisons": 8192,
+    "sha256": "377200b7506ae26b1df9bc5824da9691bda994f480d4b7db63af0c20d11cdf50"
+  }
+}

@@ -4,6 +4,6 @@
 
 The existing entry is **Urban Air Quality Assistant**. On 28 November 2026 the dashboard showed **97/100** on attempt **2 of 3**. The category scores were Code Quality 89, Security 99, Efficiency 100, Testing 99, Accessibility 99 and Problem Statement Alignment 100. The Code Quality tooltip identifies cleanliness, readability and structure as the criteria.
 
-The latest code preserves observation metadata when a household rebuilds a plan and centralizes air freshness handling. The profile wizard separates navigation from field rendering, checks control types at compile time and uses one implementation for accessible field errors. The demo remains the original walkthrough. LinkedIn is managed by the entrant.
+Version 21 simplifies action ranking, household impact calculations, chat answers and the bilingual community checklist. The app, source and demo links above continue to refer to the existing HAWA project. The [release description](SUBMISSION_COPY.md) is also available for the entry form.
 
 [Verification by release](QUALITY_REPORT.md) · [Form copy and links](SUBMISSION_COPY.md) · [Challenge requirements](TRACEABILITY.md)
