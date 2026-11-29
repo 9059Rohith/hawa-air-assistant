@@ -6,6 +6,8 @@ The profile form and API share 14 numeric ranges and 11 choice lists. Each of th
 
 Against version 21, outputs matched across 350 catalog and profile checks, 10,001 air concentrations, 2,048 forecast cases and 8,192 household action selections. All 673 tests passed, including 87 acceptance scenarios with 1,111 assertions. Application line coverage reached 96.16%, with 100% lines, statements, functions and branches in every domain module. Strict TypeScript, lint and the production build passed. Home JavaScript measured 117,462 gzip bytes against the existing 117,500-byte limit.
 
+Production version 22 passed all 70 desktop and mobile browser tests. The accessibility audit checked 24 states and found zero violations or runtime errors. Production chat returned cited AI guidance, rules-based answers and the urgent response through the shipped stream decoder. A live AI plan returned ten actions and preserved its manual observation. [Production evidence](../reports/version-22-production.json).
+
 ## Behavior-preserving refactor, 29 November 2026
 
 Action selection now names its priority rules. The impact calculator defines the baseline and selected household scenarios once and calculates travel savings independently. A deterministic comparison against version 20 covered 2,048 household and PM2.5 combinations, each with four action selections. The ordered action IDs and all impact fields matched across all 8,192 comparisons.
